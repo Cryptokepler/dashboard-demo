@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Zap, Mail, Lock, ArrowRight } from "lucide-react";
+import { Zap, Mail, Lock, ArrowRight, BarChart3, Users, Shield } from "lucide-react";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -16,78 +16,115 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#0f1117] relative overflow-hidden">
-      {/* Background effects */}
-      <div className="absolute inset-0">
-        <div className="absolute top-1/4 -left-32 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl" />
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-indigo-500/5 rounded-full blur-3xl" />
+    <div className="min-h-screen flex bg-[#07080d] relative overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-[#635bff]/6 rounded-full blur-[120px]" />
+        <div className="absolute bottom-[-20%] right-[-10%] w-[500px] h-[500px] bg-[#7c3aed]/5 rounded-full blur-[100px]" />
       </div>
 
-      <div className="relative z-10 w-full max-w-md px-6">
-        {/* Logo */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl mb-4 shadow-lg shadow-indigo-500/25">
-            <Zap size={28} className="text-white" />
+      {/* Left side - Branding (hidden on mobile) */}
+      <div className="hidden lg:flex flex-1 items-center justify-center relative">
+        <div className="max-w-md px-12">
+          <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#635bff] to-[#7c3aed] flex items-center justify-center mb-8 shadow-xl shadow-[#635bff]/20">
+            <Zap size={24} className="text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-white">CRM Pro</h1>
-          <p className="text-slate-400 mt-2">Gestión inteligente de ventas</p>
+          <h1 className="text-4xl font-bold text-white leading-tight">
+            Gestiona tus ventas con <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#635bff] to-[#a78bfa]">inteligencia</span>
+          </h1>
+          <p className="text-[#8892a8] mt-4 text-[15px] leading-relaxed">
+            Kepler CRM te da visibilidad completa de tu pipeline, automatiza seguimientos y te ayuda a cerrar más negocios.
+          </p>
+
+          <div className="mt-10 space-y-4">
+            {[
+              { icon: BarChart3, text: "Reportes en tiempo real con métricas clave" },
+              { icon: Users, text: "Gestión completa de leads y clientes" },
+              { icon: Shield, text: "Datos seguros con encriptación de extremo a extremo" },
+            ].map((item, i) => (
+              <div key={i} className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-[#635bff]/10 flex items-center justify-center shrink-0">
+                  <item.icon size={16} className="text-[#635bff]" />
+                </div>
+                <span className="text-[13px] text-[#8892a8]">{item.text}</span>
+              </div>
+            ))}
+          </div>
         </div>
+      </div>
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="bg-[#1a1d2e] rounded-2xl border border-[#2a2f45] p-8 space-y-5 shadow-2xl">
-          <div>
-            <label className="text-sm font-medium text-slate-300 mb-1.5 block">Email</label>
-            <div className="relative">
-              <Mail size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="tu@empresa.com"
-                className="w-full bg-[#252a3f] border border-[#2a2f45] rounded-lg px-10 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
-              />
+      {/* Right side - Form */}
+      <div className="flex-1 flex items-center justify-center px-6 relative z-10">
+        <div className="w-full max-w-[400px]">
+          {/* Mobile logo */}
+          <div className="lg:hidden text-center mb-8">
+            <div className="inline-flex items-center justify-center w-14 h-14 bg-gradient-to-br from-[#635bff] to-[#7c3aed] rounded-2xl mb-4 shadow-xl shadow-[#635bff]/20">
+              <Zap size={24} className="text-white" />
             </div>
+            <h1 className="text-2xl font-bold text-white">Kepler CRM</h1>
           </div>
 
-          <div>
-            <label className="text-sm font-medium text-slate-300 mb-1.5 block">Contraseña</label>
-            <div className="relative">
-              <Lock size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" />
-              <input
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full bg-[#252a3f] border border-[#2a2f45] rounded-lg px-10 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all"
-              />
+          <div className="glass-card rounded-2xl p-8 glow-accent">
+            <div className="mb-6">
+              <h2 className="text-xl font-bold text-white">Iniciar sesión</h2>
+              <p className="text-[13px] text-[#5b6478] mt-1">Ingresa a tu cuenta para continuar</p>
             </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div>
+                <label className="text-[12px] font-medium text-[#8892a8] mb-1.5 block">Correo electrónico</label>
+                <div className="relative">
+                  <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5b6478]" />
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="tu@empresa.com"
+                    className="w-full bg-[#0f1219] border border-[#1e2433] rounded-xl px-10 py-3 text-white text-[13px] placeholder:text-[#3a4155] focus:outline-none focus:border-[#635bff]/50 focus:ring-1 focus:ring-[#635bff]/20 transition-all"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="text-[12px] font-medium text-[#8892a8] mb-1.5 block">Contraseña</label>
+                <div className="relative">
+                  <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5b6478]" />
+                  <input
+                    type="password"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="w-full bg-[#0f1219] border border-[#1e2433] rounded-xl px-10 py-3 text-white text-[13px] placeholder:text-[#3a4155] focus:outline-none focus:border-[#635bff]/50 focus:ring-1 focus:ring-[#635bff]/20 transition-all"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between text-[12px]">
+                <label className="flex items-center gap-2 text-[#5b6478] cursor-pointer select-none">
+                  <input type="checkbox" className="rounded border-[#1e2433] bg-[#0f1219] accent-[#635bff]" />
+                  Recordarme
+                </label>
+                <a href="#" className="text-[#635bff] hover:text-[#7c6fff] font-medium transition-colors">¿Olvidaste tu contraseña?</a>
+              </div>
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full bg-gradient-to-r from-[#635bff] to-[#7c3aed] text-white py-3 rounded-xl text-[13px] font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-all disabled:opacity-60 shadow-lg shadow-[#635bff]/20 mt-2"
+              >
+                {loading ? (
+                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                ) : (
+                  <>Ingresar <ArrowRight size={15} /></>
+                )}
+              </button>
+            </form>
           </div>
 
-          <div className="flex items-center justify-between text-sm">
-            <label className="flex items-center gap-2 text-slate-400 cursor-pointer">
-              <input type="checkbox" className="rounded border-[#2a2f45] bg-[#252a3f] text-indigo-500" />
-              Recordarme
-            </label>
-            <a href="#" className="text-indigo-400 hover:text-indigo-300">¿Olvidaste tu contraseña?</a>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3 rounded-lg font-semibold flex items-center justify-center gap-2 hover:from-indigo-600 hover:to-purple-700 transition-all disabled:opacity-70 shadow-lg shadow-indigo-500/25"
-          >
-            {loading ? (
-              <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-            ) : (
-              <>Iniciar sesión <ArrowRight size={16} /></>
-            )}
-          </button>
-        </form>
-
-        <p className="text-center text-slate-500 text-sm mt-6">
-          Demo — ingresa cualquier dato para continuar
-        </p>
+          <p className="text-center text-[#3a4155] text-[11px] mt-5">
+            Demo — ingresa cualquier dato para continuar
+          </p>
+        </div>
       </div>
     </div>
   );
